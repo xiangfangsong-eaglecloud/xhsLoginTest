@@ -16,8 +16,21 @@ android {
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
     }
 
+    signingConfigs {
+        appKey {
+            storeFile file("xhslogintest.jks")
+            storePassword "xhslogin123"
+            keyAlias "xhslogintest"
+            keyPassword "xhslogin123"
+        }
+    }
+
     buildTypes {
+        debug {
+            signingConfig signingConfigs.appKey
+        }
         release {
+            signingConfig signingConfigs.appKey
             minifyEnabled false
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
