@@ -40,7 +40,7 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
 
         binding.fab.setOnClickListener(view -> {
-            HiLoginBuilder builder = new HiLoginBuilder().setActivity(MainActivity.this).setClientId("app7540695c7562869e33f6e6c596678e55")
+            HiLoginBuilder builder = new HiLoginBuilder().setActivity(MainActivity.this).setClientId("appd7883d39d8d33c60eaaa7b7184f88aea")
                     .setScope("contact:account:read").setState("123")
                     .setCodeChallenge("challenge").setSource("libai");
 

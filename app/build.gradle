@@ -46,8 +46,7 @@ android {
 
 dependencies {
 
-//    implementation files('libs/login-release.aar')
-    implementation files('libs/lib_login-debug.aar')
+    implementation files('libs/lib_login-release.aar')
     implementation libs.appcompat
     implementation libs.material
     implementation libs.constraintlayout
