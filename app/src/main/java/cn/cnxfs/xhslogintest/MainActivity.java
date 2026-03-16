@@ -1,25 +1,26 @@
 package cn.cnxfs.xhslogintest;
 
+import android.content.ClipData;
+import android.content.ClipboardManager;
+import android.content.Context;
 import android.os.Bundle;
-
-import com.hi.login.hiEnter.HiLoginBuilder;
-import com.hi.login.hiEnter.HiLoginUtils;
-import com.hi.login.hiEnter.IHiLoginCallback;
+import android.util.Log;
+import android.view.Menu;
+import android.view.MenuItem;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-
-import android.util.Log;
-
 import androidx.navigation.NavController;
 import androidx.navigation.Navigation;
 import androidx.navigation.ui.AppBarConfiguration;
 import androidx.navigation.ui.NavigationUI;
 
-import cn.cnxfs.xhslogintest.databinding.ActivityMainBinding;
+import com.hi.login.hiEnter.HiLoginBuilder;
+import com.hi.login.hiEnter.HiLoginUtils;
+import com.hi.login.hiEnter.IHiLoginCallback;
 
-import android.view.Menu;
-import android.view.MenuItem;
-import android.widget.Toast;
+import cn.cnxfs.xhslogintest.databinding.ActivityMainBinding;
 
 public class MainActivity extends AppCompatActivity {
 
@@ -40,51 +41,68 @@ public class MainActivity extends AppCompatActivity {
         NavigationUI.setupActionBarWithNavController(this, navController, appBarConfiguration);
 
         binding.fab.setOnClickListener(view -> {
-            HiLoginBuilder builder = new HiLoginBuilder().setActivity(MainActivity.this).setClientId("appd7883d39d8d33c60eaaa7b7184f88aea")
-                    .setScope("contact:account:read").setState("123")
-                    .setCodeChallenge("challenge").setSource("libai");
+            HiLoginBuilder builder = new HiLoginBuilder()
+                    .setActivity(MainActivity.this)
+                    .setClientId("app7540695c7562869e33f6e6c596678e55")
+                    .setScope("contact:account:read")
+                    .setState("123")
+                    .setCodeChallenge("challenge")
+                    .setSource("libai");
 
-            // 调用 HiLoginUtils 启动认证流程
             HiLoginUtils.Companion.getINSTANCE().startHiAuthLogin(builder, new IHiLoginCallback() {
                 @Override
                 public void onSuccess(String code) {
-                    // 登录成功，打印并显示 code
-                    Log.w("MainActivity123", "登录成功，code：" + code);
-                    Toast.makeText(MainActivity.this, "登录成功，code：" + code, Toast.LENGTH_SHORT).show();
+                    String displayText = "Login success, code: " + code;
+                    Log.w("MainActivity123", displayText);
+                    showResultAndCopyCode(displayText, code);
                 }
 
                 @Override
                 public void onError(String errorCode, String errorMessage) {
-                    // 登录失败，打印并显示错误信息
-                    Log.e("MainActivity123", "登录失败，errorCode:" + errorCode + " errorMessage:" + errorMessage);
-                    Toast.makeText(MainActivity.this, "登录失败，errorCode: " + errorCode + ", errorMessage: " + errorMessage, Toast.LENGTH_SHORT).show();
+                    String displayText = "Login failed, code: " + errorCode + ", errorMessage: " + errorMessage;
+                    Log.e("MainActivity123", displayText);
+                    showResultAndCopyCode(displayText, errorCode);
                 }
 
                 @Override
                 public void onCancel() {
-                    // 登录取消，打印并显示取消信息
-                    Log.w("MainActivity123", "登录取消");
-                    Toast.makeText(MainActivity.this, "登录取消", Toast.LENGTH_SHORT).show();
+                    String cancelText = "Login canceled";
+                    Log.w("MainActivity123", cancelText);
+                    Toast.makeText(MainActivity.this, cancelText, Toast.LENGTH_SHORT).show();
                 }
             });
         });
     }
 
+    private void showResultAndCopyCode(String displayText, String code) {
+        runOnUiThread(() -> {
+            Toast.makeText(MainActivity.this, displayText, Toast.LENGTH_SHORT).show();
+
+            TextView resultTextView = findViewById(R.id.textview_first);
+            if (resultTextView != null) {
+                resultTextView.setText(displayText);
+            }
+
+            ClipboardManager clipboardManager =
+                    (ClipboardManager) getSystemService(Context.CLIPBOARD_SERVICE);
+            if (clipboardManager != null) {
+                String safeCode = code == null ? "" : code;
+                ClipData clipData = ClipData.newPlainText("xhs_login_code", safeCode);
+                clipboardManager.setPrimaryClip(clipData);
+            }
+        });
+    }
+
     @Override
     public boolean onCreateOptionsMenu(Menu menu) {
-        // Inflate the menu; this adds items to the action bar if it is present.
         getMenuInflater().inflate(R.menu.menu_main, menu);
         return true;
     }
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        // Handle action bar item clicks here. The action bar will
-        // automatically handle clicks on the Home/Up button, so long
-        // as you specify a parent activity in AndroidManifest.xml.
         int id = item.getItemId();
 
-        //noinspection SimplifiableIfStatement
         if (id == R.id.action_settings) {
             return true;
         }
@@ -99,3 +117,4 @@ public class MainActivity extends AppCompatActivity {
                 || super.onSupportNavigateUp();
     }
 }
+

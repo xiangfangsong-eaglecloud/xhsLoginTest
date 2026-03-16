@@ -15,3 +15,5 @@
 local.properties
 /.idea/
 local.properties
+/app/release/
+/cert签名MD5为18bc54151da7cc09b570968526b1da73.der
